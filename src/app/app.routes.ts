@@ -1,3 +1,10 @@
+import { Component } from '@angular/core';
 import { Routes } from '@angular/router';
+import { BlogComponent } from './blog-component/blog-component';
 
-export const routes: Routes = [];
+
+export const routes: Routes = [
+    {path: 'blog-component', component: BlogComponent},
+];
+    
+    

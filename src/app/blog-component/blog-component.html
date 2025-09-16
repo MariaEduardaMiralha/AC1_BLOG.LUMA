@@ -1,0 +1,35 @@
+<!-- Página principal do BLog Luma. -->
+<body>
+
+<!-- Título principal. -->
+<h1 class="titulo">LUMA Blog</h1>
+
+<div class="blog-container">  <!-- Titulos das publicações. -->
+  @for (post of post; track post) { <!-- Método percorre cada item da lista "post" no TypeScript e informa a melhor forma de renderizar -->
+    <div class="card"> <!-- Cada seção de postagem -->
+      <h2>{{ post.Titulo }}</h2> <!-- (Interpolação) Título de cada postagem -->
+      <p class="info">Por {{ post.Autor }} em {{ post.DataPubli }}</p> <!-- (Interpolação) Exibe Autor e a data de publicação de cada postagem -->
+
+    @if (post.imagem) { <!-- Somente se existir a imagem -->
+  <img [src]="post.imagem" alt="Imagem do post" class="post-img"> <!-- "Puxa" o link das imagens que escrevemos no TypeScript -->
+}
+      <p>{{ post.Conteudo }}</p> <!-- (Interpolação) Texto principal -->
+
+      <button (click)="curtir(post)">❤️ Curtir</button> <!-- Ao clicar ele chama o método do TypeScript que faz a contagem de cliques -->
+      <span class="badge">{{ post.Curtida }} Curtida</span> <!-- Exibe a contagem com interpolação -->
+
+      <div class="comentarios"> <!-- Seção dos comentários. -->
+        <input [(ngModel)]="post.NovoComentario" placeholder="Escreva um comentário" /> <!-- Caixa de texto. -->
+        <button (click)="comentar(post)">Comentar</button> <!-- Da o Push no comentário. -->
+
+        <ul>
+          @for (comentario of post.Comentario; track comentario) { <!-- Cada texto postado é tratado de forma individual e em listas. -->
+            <li>{{ comentario }}</li> <!-- (Interpolação) do comentario. -->
+}
+        </ul>
+      </div>
+    </div>
+  }
+</div>
+
+</body>
